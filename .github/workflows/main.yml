@@ -53,13 +53,13 @@ on:
 
       tweak_version:
         description: "The version of the tweak to use. Enter the version manually from dayanch96/YTLite/releases or leave default"
-        default: "6.0"
+        default: "6.0.1"
         required: true
         type: string
 
       tweak_url:
         description: "Direct URL to a custom YouTube Plus .deb (overrides tweak_version). Clear to use the official version."
-        default: &fork_deb_url "https://github.com/01M/YTLite/releases/download/deb6/com.dvntm.ytlite_6.0_iphoneos-arm.deb"
+        default: &fork_deb_url "https://repo.ballermc.com/tubevault/ROOTFUL_com.dvntm.ytlite_6.0.1_iphoneos-arm_patched.deb"
         required: false
         type: string
 
@@ -114,6 +114,7 @@ jobs:
           enable_localization: ${{ inputs.enable_localization }}
           tweak_version: ${{ inputs.tweak_version }}
           tweak_url: ${{ inputs.tweak_url }}
+          expected_sha256: ${{ inputs.tweak_url == 'https://repo.ballermc.com/tubevault/ROOTFUL_com.dvntm.ytlite_6.0.1_iphoneos-arm_patched.deb' && '7b7dee4fad2fc252d3300f40c24d03a6f5a8461caa7b624640f42375cc93950a' || '' }}
 
       - name: Set release names
         id: names
@@ -127,6 +128,7 @@ jobs:
             echo "tag=ytp-beta-${{ github.run_number }}" >> $GITHUB_OUTPUT
             echo "title=YouTubePlus Beta (${{ github.run_number }})" >> $GITHUB_OUTPUT
           else
+            if [[ "$TWEAK_URL" == "$FORK_DEB_URL" ]]; then TWEAK_VERSION="6.0.1"; fi
             echo "file=YouTubePlus_${TWEAK_VERSION}.ipa" >> $GITHUB_OUTPUT
             echo "tag=ytp-${{ github.run_number }}" >> $GITHUB_OUTPUT
             echo "title=YouTubePlus v${TWEAK_VERSION} (${{ github.run_number }})" >> $GITHUB_OUTPUT

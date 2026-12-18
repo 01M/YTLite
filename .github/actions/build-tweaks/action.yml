@@ -38,6 +38,10 @@ inputs:
     required: false
     default: ""
 
+  expected_sha256:
+    required: false
+    default: ""
+
 runs:
   using: composite
   steps:
@@ -108,12 +112,16 @@ runs:
       env:
         TWEAK_URL: ${{ inputs.tweak_url }}
         TWEAK_VERSION: ${{ inputs.tweak_version }}
+        EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
       run: |
         deb_url="$TWEAK_URL"
         if [[ -z "$deb_url" ]]; then
           deb_url="https://github.com/dayanch96/YTLite/releases/download/v${TWEAK_VERSION}/com.dvntm.ytlite_${TWEAK_VERSION}_iphoneos-arm.deb"
         fi
         wget --no-verbose --tries=3 --retry-connrefused -O ytplus.deb -- "$deb_url"
+        if [[ -n "$EXPECTED_SHA256" ]]; then
+          printf '%s  ytplus.deb\n' "$EXPECTED_SHA256" | sha256sum --check --strict
+        fi
         file_type=$(file --mime-type -b ytplus.deb)
         if [[ "$file_type" != "application/vnd.debian.binary-package" ]]; then
           echo "::error::Validation failed: The file is not a valid DEB file. Detected type: $file_type."
