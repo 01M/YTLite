@@ -80,7 +80,7 @@ Review by [@qbap](https://github.com/qbap) on ONE Jailbreak: https://onejailbrea
     <li>Mark or unmark the tweaks you want to integrate. Learn more about them in the <a href="#tweak-integration-details">Tweak Integration Details</a> section.</li>
     <li>Prepare a decrypted .ipa file <em>(we cannot provide this due to legal reasons)</em>, then upload it to a file provider (e.g., filebin.net, catbox.moe, or Dropbox is recommended). Paste the URL of the decrypted IPA file in the provided field.</li>
     <li><strong>NOTE:</strong> Make sure to provide a direct download link to the file, not a link to a webpage. Otherwise, the process will fail.</li>
-    <li>The workflow defaults to this fork's <code>deb6</code> package. To use an official release, clear the custom tweak URL and enter the upstream version. You can also change the BundleID and Display Name if desired.</li>
+    <li>The workflow defaults to the verified-format YTPlus 6.0.1 ROOTFUL package from TubeVault (SHA-256 pinned). The previous 6.0 package remains available in this fork's <code>deb6</code> release. To use an official release, clear the custom tweak URL and enter the upstream version. You can also change the BundleID and Display Name if desired.</li>
     <li>Make sure all inputs are correct, then click <strong>Run workflow</strong> to start the process.</li>
     <li>Wait for the build to finish. You can download the YouTube Plus app from the releases section of your forked repo. (If you can't find the releases section, go to your forked repo and add /releases to the URL, i.e., github.com/user/YTLite/releases.)</li>
   </ol>
@@ -109,7 +109,8 @@ Review by [@qbap](https://github.com/qbap) on ONE Jailbreak: https://onejailbrea
 <ul>
    <li><strong>Latest confirmed:</strong> <em>21.43.5</em></li>
    <li><strong>Date tested:</strong> <em>Nov 03, 2026</em></li>
-   <li><strong>YouTube Plus:</strong> <em>6.0</em></li>
+   <li><strong>YouTube Plus (last confirmed test):</strong> <em>6.0</em></li>
+   <li><strong>Default build package:</strong> <em>6.0.1 (ROOTFUL; device compatibility not yet tested)</em></li>
 </ul>
 
 ## Tweak Integration Details
