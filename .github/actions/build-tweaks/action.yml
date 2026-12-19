@@ -266,12 +266,24 @@ runs:
         git -C ytlite-src checkout
         mkdir debdir
         dpkg-deb -R ytplus.deb debdir
-        rm ytplus.deb
-        find "ytlite-src/layout/Library/Application Support/YTLite.bundle" \
-          -mindepth 1 -maxdepth 1 -type d -name "*.lproj" -not -name "en.lproj" \
-          -exec cp -R "{}" "debdir/Library/Application Support/YTLite.bundle/" \;
-        cd debdir/
-        find . -type f -not -path "./DEBIAN/*" -exec md5sum {} + | sort -k 2 | sed 's/\.\/\(.*\)/\1/' > DEBIAN/md5sums
-        cd ../
-        dpkg-deb --root-owner-group -b debdir ytplus.deb
+        bundles=()
+        for bundle in "debdir/Library/Application Support/YTLite.bundle" \
+                      "debdir/var/jb/Library/Application Support/YTLite.bundle"; do
+          if [[ -d "$bundle" ]]; then bundles+=("$bundle"); fi
+        done
+        if [[ "${#bundles[@]}" -ne 1 ]]; then
+          echo "::error::Expected exactly one ROOTFUL or ROOTLESS YTLite.bundle"
+          exit 1
+        fi
+        source_bundle="ytlite-src/layout/Library/Application Support/YTLite.bundle"
+        for translation in "$source_bundle"/*.lproj; do
+          [[ -d "$translation" && "${translation##*/}" != "en.lproj" ]] || continue
+          cp -R "$translation" "${bundles[0]}/"
+        done
+        (
+          cd debdir/
+          find . -path './DEBIAN' -prune -o -type f -print0 | sort -z | xargs -0 -r md5sum | sed 's/^\([[:xdigit:]]\{32\}  \)\.\//\1/' > DEBIAN/md5sums
+        )
+        dpkg-deb --root-owner-group -b debdir ytplus-localized.deb
+        mv -f ytplus-localized.deb ytplus.deb
         rm -rf debdir ytlite-src
